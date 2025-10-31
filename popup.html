@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LectureAI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+          <path d="M16 8L20 12H18V20H14V12H12L16 8Z" fill="white"/>
+          <defs>
+            <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#667eea"/>
+              <stop offset="100%" stop-color="#764ba2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>LectureAI</h1>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="status-dot"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Settings</h3>
+      
+      <div class="setting-item" style="background: #e3f2fd; padding: 12px; border-radius: 8px; border-left: 4px solid #2196f3;">
+        <p style="margin: 0; font-size: 14px; color: #1976d2;">
+          <strong>🎉 100% Offline!</strong> This extension uses Chrome's built-in AI. No API key needed!
+        </p>
+        <small style="color: #666;">Make sure Chrome AI is enabled at <a href="chrome://flags/#optimization-guide-on-device-model" target="_blank">chrome://flags</a></small>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="enableVoice">
+          <span>Enable Voice Commentary</span>
+        </label>
+      </div>
+
+      <div class="setting-item" id="voiceSettings">
+        <label for="voiceLanguage">Voice Language</label>
+        <select id="voiceLanguage">
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="es-ES">Spanish</option>
+          <option value="fr-FR">French</option>
+          <option value="de-DE">German</option>
+          <option value="it-IT">Italian</option>
+          <option value="pt-BR">Portuguese</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="ar-SA">Arabic</option>
+          <option value="zh-CN">Chinese</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="autoQuiz" checked>
+          <span>Generate Quiz After Session</span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="autoVideo" checked>
+          <span>Generate Summary Video</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="8" fill="currentColor"/>
+        </svg>
+        Start Recording
+      </button>
+      <button id="stopBtn" class="btn btn-secondary" disabled>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="6" y="6" width="8" height="8" fill="currentColor"/>
+        </svg>
+        Stop Session
+      </button>
+    </div>
+
+    <div class="info-section">
+      <div class="info-card">
+        <div class="info-icon">⏱️</div>
+        <div class="info-content">
+          <div class="info-label">Session Time</div>
+          <div class="info-value" id="sessionTime">00:00</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💬</div>
+        <div class="info-content">
+          <div class="info-label">Comments</div>
+          <div class="info-value" id="commentCount">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-history" id="sessionHistory" style="display: none;">
+      <h3>Previous Sessions</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

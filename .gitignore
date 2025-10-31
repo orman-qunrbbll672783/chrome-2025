@@ -1,0 +1,37 @@
+# API Keys and sensitive data
+*.key
+.env
+.env.local
+
+# Chrome extension private key
+*.pem
+
+# Node modules (if any)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build files (if any)
+dist/
+build/
+
+# User data (for testing)
+test-data/
+*.json.backup
